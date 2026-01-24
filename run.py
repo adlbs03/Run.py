@@ -9,29 +9,31 @@
 #calculer une moyenne de tout ça, et en déduire des conclusions et conseils personalisés via une API IA
 
 def main():
-    stats = user_stat()
-    analyze_stats(stats)
-    # Ici, vous pouvez ajouter des appels aux fonctions que vous allez créer
-    # pour gérer les différentes fonctionnalités décrites dans le plan.
+    sessions_stats, kms_stats, type_session_stats = user_stats()
+    analyze_stats(sessions_stats, kms_stats)
 
-def user_stat():
-    try:
-        return input("Statistiques de course à pied cette semaine : (nombre de séances, kms parcourus, types de séances(VMA/Seuil, Sortie Longue, easyrun))\n")
-    except ValueError:
-        print("Entrée invalide. Veuillez réessayer.")
+def user_stats():
+    print("Lets see and analyze your statistic of the week ! ")
+    session_stats = int(input("How many session have you done ? "))
+    kms_stats = int(input("How many kilometers have you done ? "))
+    type_session_stats = input("Tell us more about the type of session you've done. Like EasyRun, Tempo, Seuil, LongRun, VMA, etc : ")
+    return session_stats, kms_stats, type_session_stats
 
-def analyze_stats(stats):
-    # Analyser les statistiques et fournir des conseils personnalisés
-    if "VMA" in stats or "seuil" in stats:
-        print("Vous avez inclus des séances de VMA et ou seuil cette semaine. Continuez ainsi pour améliorer votre vitesse !")
-    if "Sortie Longue" in stats:
-        print("Les sorties longues sont excellentes pour l'endurance. Assurez-vous de bien vous hydrater !")
-    if "easyrun" in stats:
-        print("Les easyruns sont parfaits pour la récupération. N'oubliez pas de les intégrer régulièrement dans votre programme.")
-    elif not stats:
-        print("Aucune donnée fournie. Veuillez entrer vos statistiques de course à pied.")
-    elif not any(keyword in stats for keyword in ["VMA", "seuil", "Sortie Longue", "easyrun"]):
-        print("Aucune séance spécifique détectée. Essayez d'inclure des séances de VMA, seuil, sortie longue ou easyrun pour un entraînement équilibré.")
+def analyze_stats(session_stats, kms_stats):
+    if session_stats < 1:
+            print("So you don't run this week")
+    elif kms_stats <= 10:
+        print("You did a chill week, remember that volume is a key to progress")
+    elif kms_stats >= 15 and kms_stats <= 19:
+        print("You did an easygoing week, remember that volume is a key to progress")
+    elif kms_stats >= 20 and kms_stats <= 24:
+        print("You did a good/okay volume this week, progression is maybe little bit slow but you have a better protection against injuries")
+    elif kms_stats >= 25 and kms_stats <= 29:
+        print("You did a strong week with an interessant volume, be sure to include 1 specific run in this type of week to protect from injuries")
+    elif kms_stats >= 30 and kms_stats <= 39:
+        print("You did a very good week, this volume is perfect for progression in your case")
+    elif kms_stats >= 40:
+        print("You did an heavy week, may sure to take rest, and do some exercices to prevent from injuries. ")
     return
 
 if __name__ == "__main__":
